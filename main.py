@@ -38,6 +38,8 @@ def gate(line: str) -> None:
         raise ValueError("links are banned")
     if "cookie" not in lowered:
         raise ValueError("the excuse must mention the cookie")
+    if line != line.strip() or "  " in line:
+        raise ValueError("no stray or doubled whitespace")
 
 
 def main() -> int:
